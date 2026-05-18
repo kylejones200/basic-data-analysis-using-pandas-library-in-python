@@ -16,7 +16,6 @@ def load_data(file_path: Path) -> pl.DataFrame:
 
 def calculate_summary_statistics(df: pl.DataFrame) -> dict:
     numeric_cols = [c for c, t in zip(df.columns, df.dtypes) if t.is_numeric()]
-
     if numeric_cols:
         per_col = ", ".join(
             f"AVG({c}) AS mean_{c}, STDDEV_SAMP({c}) AS std_{c}, "
@@ -44,7 +43,6 @@ def plot_data_distribution(
 
     fig, ax = plt.subplots(figsize=(10, 6))
     col = df[column]
-
     if col.dtype.is_numeric():
         ax.hist(
             col.drop_nulls().to_numpy(),

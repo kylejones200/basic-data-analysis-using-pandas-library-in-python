@@ -1,13 +1,9 @@
 """Core functions for basic data analysis using Pandas."""
 
-import logging
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import pandas as pd
-
-# Configure logging
-logging.basicConfig(level=logging.INFO, format="%(message)s")
 
 
 def load_and_explore_data(file_path: Path) -> pd.DataFrame:
@@ -35,7 +31,6 @@ def plot_data_distribution(
         return
 
     fig, ax = plt.subplots(figsize=(10, 6))
-
     if df[column].dtype in ["int64", "float64"]:
         ax.hist(
             df[column].dropna(),
@@ -58,6 +53,5 @@ def plot_data_distribution(
 
     ax.set_xlabel(column)
     ax.set_ylabel("Frequency")
-
     plt.savefig(output_path, dpi=100, bbox_inches="tight")
     plt.close()

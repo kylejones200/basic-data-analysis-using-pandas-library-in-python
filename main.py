@@ -18,7 +18,7 @@ logging.basicConfig(
 )
 
 
-def load_config(config_path: Path = None) -> dict:
+def load_config(config_path: Path | None = None) -> dict:
     """Load configuration from YAML file."""
     if config_path is None:
         config_path = Path(__file__).parent / "config.yaml"
@@ -37,7 +37,6 @@ def main():
         "--output-dir", type=Path, default=None, help="Output directory"
     )
     args = parser.parse_args()
-
     config = load_config(args.config)
     output_dir = (
         Path(args.output_dir)
@@ -45,7 +44,6 @@ def main():
         else Path(config["output"]["figures_dir"])
     )
     output_dir.mkdir(exist_ok=True)
-
     if args.data_path and args.data_path.exists():
         df = load_and_explore_data(args.data_path)
     elif config["data"]["generate_synthetic"]:
@@ -60,16 +58,13 @@ def main():
         )
     else:
         raise ValueError("No data source specified")
-
         logging.info(f"Shape: {df.shape}")
     logging.info("\nColumn Types:")
     logging.info(df.dtypes)
     logging.info("\nSummary Statistics:")
     logging.info(df.describe())
-
     stats = calculate_summary_statistics(df)
     logging.info(f"\nMemory Usage: {stats['memory_usage'] / 1024**2:.2f} MB")
-
     for col in df.select_dtypes(include=[np.number]).columns:
         plot_data_distribution(
             df, col, f"Distribution of {col}", output_dir / f"distribution_{col}.png"
