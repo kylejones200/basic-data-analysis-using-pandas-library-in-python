@@ -14,28 +14,21 @@ Pandas is a widely used open-source library in Python that offers high-performan
 
 Medium article: [Basic Data Analysis using Pandas Library in Python](https://medium.com/python-in-plain-english/basic-data-analysis-using-pandas-library-61ed815b834a)
 
-## Project Structure
+## Files
 
-```
-.
-├── README.md           # This file
-├── main.py            # Main entry point
-├── config.yaml        # Configuration file
-├── requirements.txt   # Python dependencies
-├── src/               # Core functions
-│   ├── core.py        # Data analysis functions
-│   └── plotting.py    # Tufte-style plotting utilities
-├── tests/             # Unit tests
-├── data/              # Data files
-└── images/            # Generated plots and figures
+- `2 - Basic Data Analysis with Pandas.ipynb` and its `.py` export: the article's pandas walkthrough.
+- `Time Series methods with Pandas in Python.ipynb` and its `.py` export: time series methods with pandas.
+- `polars_duckdb/`: the same summary statistics and distribution plots with Polars and DuckDB, configured by `config.yaml`.
+- `article.mplstyle`: the shared matplotlib style the plotting code loads.
+
+## How to run
+
+```bash
+uv sync
+cd polars_duckdb && uv run python main.py
 ```
 
-## Configuration
-
-Edit `config.yaml` to customize:
-- Data source or synthetic generation
-- Analysis options
-- Output settings
+`config.yaml` sets the synthetic data (rows, seed) and the output folder for the Polars/DuckDB run.
 
 ## Features
 
@@ -49,7 +42,6 @@ Basic Pandas operations:
 ## Caveats
 
 - By default, generates synthetic data for demonstration.
-- Customize analysis columns in config.yaml.
 - Supports CSV, Excel, and other Pandas-readable formats.
 
 ## Disclaimer

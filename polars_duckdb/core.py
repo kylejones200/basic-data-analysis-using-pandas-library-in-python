@@ -7,6 +7,8 @@ import duckdb
 import matplotlib.pyplot as plt
 import polars as pl
 
+plt.style.use(Path(__file__).resolve().parent.parent / "article.mplstyle")
+
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 
 
