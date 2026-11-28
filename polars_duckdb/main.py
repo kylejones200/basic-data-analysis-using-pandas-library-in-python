@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Basic data analysis — Polars + DuckDB rewrite of ../main.py"""
+"""Basic data analysis with Polars and DuckDB."""
 
 import argparse
 import logging

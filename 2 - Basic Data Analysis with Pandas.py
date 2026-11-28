@@ -2,7 +2,12 @@
 
 Magics and shell lines are commented out. Run with a normal Python interpreter."""
 
+from pathlib import Path
+
+import matplotlib.pyplot as plt
 import pandas as pd
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 
 def main() -> None:
