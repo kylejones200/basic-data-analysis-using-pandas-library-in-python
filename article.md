@@ -77,11 +77,6 @@ To read a CSV file from Google Drive in Google Colab and load it into a Pandas D
 
 Mount your Google Drive by running the following code in a Colab cell:
 
-```python
-from google.colab import drive
-drive.mount(‘/content/drive’)
-```
-
 Mounted at /content/drive
 
 2 --- After running the code, you will see a link. Click on the link and authenticate with your Google account to mount your Google Drive.
@@ -183,13 +178,12 @@ df['deaths'].head(5)
 #### Unique():
 ``` 
 # What are all the unique product families? use unique() on a single series:
-print(“Total number of records in county column : “,len(df[‘county’]))
-print(“Name of unique records in county column : “,df[‘county’].unique())
-print(“Total number of unique records in county column : “,len(df[‘county’].unique()))
-
-Total number of records in county column : 97701
-Name of unique records in county column : [‘Autauga’ ‘Baldwin’ ‘Barbour’ … ‘Uinta’ ‘Washakie’ ‘Weston’]
-Total number of unique records in county column : 1932
+print("Total number of records in county column : ", len(df['county']))
+print("Name of unique records in county column : ", df['county'].unique())
+print("Total number of unique records in county column : ", len(df['county'].unique()))
+#Total number of records in county column : 97701
+#Name of unique records in county column : [‘Autauga’ ‘Baldwin’ ‘Barbour’ … ‘Uinta’ ‘Washakie’ ‘Weston’]
+#Total number of unique records in county column : 1932
 ```
 
 #### Value_counts()
@@ -228,8 +222,7 @@ Here is an example of how to use the sum() function:
 ``` 
 TotalCases = df['cases'].sum()
 print(f"TotalCases : {TotalCases}")
-
-TotalCases : 3104006437
+#TotalCases : 3104006437
 ```
 
 The sum() function can also be applied to a subset of the Series by using boolean indexing or other filtering techniques to select specific elements before performing the summation.
@@ -287,7 +280,7 @@ low_cases.loc[:, 'deaths'] = 0
 print(f"Low Cases : \n {low_cases}")
 
 
-low_cases.loc[:, 'deaths'] = 0
+#low_cases.loc[:, 'deaths'] = 0
 ```
 
 These examples demonstrate how you can use the .loc() method to filter the DataFrame based on specific conditions and perform various operations on the filtered data.
